@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree and order zero the all-zero profile contributes one. At order zero with positive degree the profile constraints admit no tuple and the sum is zero.",
+      "clause": "ordinary-bell",
+      "conclusion": "The sum of the weighted monomials is the ordinary partial Bell polynomial in Equations One dot Twenty and One dot Twenty-One.",
+      "definitions": "The profiles sum to the order and their index weighted sum equals the degree. The factorial ratio is the multinomial coefficient of the ordinary partial Bell polynomial.",
+      "dependencies": "The formula uses real factorial ratios, natural exponents, and finite sums and products over the filtered function space.",
+      "hypotheses": "Every profile entry is nonnegative and at most the order, as follows from its unweighted sum. The finite index starts at zero in Lean and represents the paper index after adding one.",
+      "nonvacuity": "For equal positive degree and order a profile supported only at the first index satisfies both constraints.",
+      "quantifiers": "Each use has a nonnegative degree and an order between zero and that degree, inclusive.",
+      "scope_and_credit": "The authors state the ordinary partial Bell polynomial convention on printed page six. This clause accounts for the coefficient array used in both finite Bell expansions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the order zero Bell term is one. The value assigned to the sequence at index zero is never read.",
+      "clause": "bernoulli-polynomial",
+      "conclusion": "The finite sum is the polynomial of Definition One dot One specialized to the sequence in Theorem One dot Five.",
+      "definitions": "The sequence entry at a positive index is the negative Bernoulli number divided by its index. The signed reciprocal factorial multiplies the Bell polynomial and the corresponding power of the evaluation point.",
+      "dependencies": "The specialized polynomial uses Mathlib’s Bernoulli numbers and the preceding finite ordinary partial Bell polynomial.",
+      "hypotheses": "Mathlib’s Bernoulli convention takes the first Bernoulli number to be negative one half. Bell inputs use positive sequence indices by construction.",
+      "nonvacuity": "Degree zero occurs in the second residue contribution when the outer summation index reaches the residue index.",
+      "quantifiers": "For every nonnegative polynomial degree and real evaluation point the internal order runs from zero to that degree.",
+      "scope_and_credit": "Definition One dot One and Theorem One dot Five supply this specialization. The other Bernoulli sequence used in Open Problem One dot Three is for a different conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is the reciprocal of twice the sine. At the midpoint the generating function becomes the reciprocal of one plus the negative exponential as in Equation Two dot Forty-Seven.",
+      "clause": "angular-coefficients",
+      "conclusion": "The real finite sum in Lean gives the coefficient of the corresponding power in the expansion at zero of the generating function in Lemma Two dot Eleven.",
+      "definitions": "The auxiliary Taylor coefficients carry the alternating sign and the difference between a power of two and twice the double angle cosine. The inverse square root expansion has a prefactor given by the reciprocal of twice the sine.",
+      "dependencies": "Remark Two dot Twelve gives the finite Bell expansion directly. Lean uses powers, factorials, the Bell polynomial, and real sine and cosine to encode that expansion.",
+      "hypotheses": "The real angle lies strictly between zero and pi, so its sine is positive and the inverse square root series is taken at a positive constant term.",
+      "nonvacuity": "The midpoint belongs to the interval and gives the real constant coefficient one half.",
+      "quantifiers": "For every allowed angle the coefficient index is nonnegative and the Bell summation order ranges from zero to that index. The auxiliary input index is positive.",
+      "scope_and_credit": "Both the generating function and the finite formula are due to Rosenzweig and Stanfill. The latter covers the entire stated open interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two positive indices agree the outer sum consists of one term. The inner range includes both its zero endpoint and twice the outer index.",
+      "clause": "finite-differences",
+      "conclusion": "The finite sum gives the positive second index coefficient of Equation One dot Fourteen and Lemma Two dot Ten.",
+      "definitions": "The inner finite difference uses alternating signs, a binomial coefficient and an even power of the signed index difference. The outer sum has the reciprocal factorial and the specified sine and power of four factors.",
+      "dependencies": "The signed difference in the inner power is real subtraction. Natural indices are used for binomial coefficients, factorials and powers.",
+      "hypotheses": "The positive second index and the interval for the outer summation justify its predecessor and difference indices. Positive sine at every permitted angle keeps the denominators nonzero.",
+      "nonvacuity": "The pair of unit indices occurs in the convolution at every allowed angle and has a well-defined finite difference.",
+      "quantifiers": "The two coefficient indices are natural numbers. For a positive second index the outer sum starts at that index and ends at the first index.",
+      "scope_and_credit": "Equation One dot Fourteen supplies the finite difference coefficient. The Lean expression retains the positive second index case as the authors give it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero second index the delta selects the term at internal index zero, so the convolution is the corresponding angular coefficient.",
+      "clause": "angular-convolution",
+      "conclusion": "The convolution and the Kronecker delta for zero second index reproduce Equation One dot Fourteen.",
+      "definitions": "Each term multiplies the finite difference coefficient at the shifted index by the angular coefficient at the first index minus twice the internal index.",
+      "dependencies": "The convolution combines the finite difference coefficients and the angular Bell expansion. The two conditional branches implement the zero-index Kronecker delta.",
+      "hypotheses": "The convolution range keeps the shifted index at least the second index and keeps the angular coefficient index nonnegative.",
+      "nonvacuity": "At both indices zero the convolution contributes the nonzero constant angular coefficient at every allowed angle.",
+      "quantifiers": "For natural convolution indices the internal index ranges from zero through the integer part of half of the first index.",
+      "scope_and_credit": "The authors give the convolution and delta in the same coefficient display on printed page four for the residue formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero index both sums have only their zero term, and the rising factorial and polynomial there equal one. The resulting normalized contribution is one divided by the product of four and the sine.",
+      "clause": "second-residue-sum",
+      "conclusion": "The Lean sum equals the second term inside the brackets of Equation One dot Thirteen with the common prefactor omitted.",
+      "definitions": "The second contribution retains the factor one half and uses the alternating sign, factorial, specialized polynomial at the negative residue index, squared rising factorial weight and indexed angular convolution.",
+      "dependencies": "The summand combines the specialized polynomial, the angular convolution and the product defining the rising factorial in the real numbers.",
+      "hypotheses": "The summation bounds make both natural index differences nonnegative. The common prefactor of the bracket is positive for every allowed index.",
+      "nonvacuity": "The formula has a term even at zero index, and the paper evaluates this contribution explicitly in Equation Two dot Sixty-One.",
+      "quantifiers": "The outer index runs from zero through the natural residue index, and the inner index runs through the integer part of half of the outer index.",
+      "scope_and_credit": "The source is the second line of the authors’ residue formula for the interior diagonal kernel. Its scalar normalization preserves both parity assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one is admitted in the odd branch, zero is even, and the midpoint angle is admitted in both cases.",
+      "clause": "odd-vanishing",
+      "conclusion": "For each odd index the second residue contribution equals zero for every interior angle.",
+      "definitions": "The quantity compared to zero is the real finite second residue contribution, including its factor one half.",
+      "dependencies": "The first conjunct depends on the finite coefficient definitions and on the standard natural-number parity predicate.",
+      "hypotheses": "The only angle conditions are its strict lower bound of zero and strict upper bound of pi. Odd parity is the premise of this branch.",
+      "nonvacuity": "The odd index one and the real midpoint angle satisfy the premises of the first implication.",
+      "quantifiers": "Every natural index and every real interior angle are universally quantified. The first implication is conditioned on odd parity.",
+      "scope_and_credit": "This is the odd half of the second subquestion expressly posed by Rosenzweig and Stanfill on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is even and its contribution is the positive reciprocal of the product of four and the sine. Positive even indices and the midpoint angle remain in the requested range.",
+      "clause": "even-nonvanishing",
+      "conclusion": "For each even index the second residue contribution is nonzero at every interior angle, with the same angular quantifier as in the odd branch.",
+      "definitions": "The quantity subject to pointwise nonvanishing is the same normalized finite second contribution as in the odd branch.",
+      "dependencies": "The second conjunct uses the same finite definitions and the standard natural-number even predicate. Positivity of sine is relevant to the source normalization at zero.",
+      "hypotheses": "The open angle interval and even parity suffice for this branch. The angular formula has no extra exceptional-angle premise.",
+      "nonvacuity": "The even indices include zero and two, and the midpoint satisfies both strict angle bounds.",
+      "quantifiers": "Every natural index and every real interior angle are universally quantified. The second implication is conditioned on even parity.",
+      "scope_and_credit": "This is the even half of the second subquestion. The separate fourth subquestion concerns cancellation of the sum of two contributions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6be3237d7d1ae5009e7d427352c96c39dc435976eb8b2e5f49d289243629f5d",
+  "repository": "lean4human/L4H-20261211-180305-F3E0-RosenzweigStanfillSecondResidueTermParity",
+  "reviewer_operation": "site-review-mOM0RcEghXRbhC4AF2VOm9PpXeX6JupWYRzUtuX69As",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors place both parity claims in part two of Open Problem One dot Six. The target keeps the full natural index and open real angular interval and includes both implications with their directions. The normalization removes only a common positive prefactor. Every finite coefficient used in the resulting second sum is accounted for by Definition One dot One, the Bernoulli sequence and residue formula of Theorem One dot Five, the ordinary Bell profiles, the original angular convolution and finite differences, and the authors’ alternative angular coefficient formula. The midpoint is covered by that formula and the zero index agrees with the explicit calculation on printed page fifteen. The adjoining first contribution, endpoint assertion and cancellation of the entire residue are separately numbered conjectures.",
+  "source_digest": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc",
+  "target_id": "proposition"
+}

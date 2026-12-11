@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $0\\le k\\le n$, the partial ordinary Bell polynomial in Equations One dot Twenty and One dot Twenty-One is given by\n\n$$\n\\widehat B_{n,k}(z_1,\\ldots,z_{n-k+1})\n  =\\sum_{\\substack{j_1,\\ldots,j_{n-k+1}\\ge 0\\\\\\sum_{u=1}^{n-k+1}j_u=k\\\\\n   \\sum_{u=1}^{n-k+1}u j_u=n}}\n   \\frac{k!}{\\prod_{u=1}^{n-k+1}j_u!}\\prod_{u=1}^{n-k+1}z_u^{j_u}.\n$$\n\nThe summation indices $j_u$ are integers. Empty products are one and empty sums are zero.",
+      "id": "ordinary-bell",
+      "lean_fragment": "  let bell (n k : ℕ) (s : ℕ → ℝ) : ℝ :=\n    let profiles : Finset (Fin (n - k + 1) → Fin (k + 1)) :=\n      Finset.univ.filter fun j =>\n        (∑ r : Fin (n - k + 1), (j r).val) = k ∧\n        (∑ r : Fin (n - k + 1), (r.val + 1) * (j r).val) = n\n    ∑ j ∈ profiles,\n      ((k.factorial : ℝ) / (∏ r : Fin (n - k + 1), ((j r).val.factorial : ℝ))) *\n        (∏ r : Fin (n - k + 1), s (r.val + 1) ^ (j r).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $B_k$ for the Bernoulli numbers with $B_1=-1/2$. Definition One dot One gives\n\n$$\np_{n,S_2}(t)=\\sum_{k=0}^{n}\\frac{(-1)^k}{k!}\\,\n  \\widehat B_{n,k}(s_1,\\ldots,s_{n-k+1})\\,t^k,\\qquad s_k=-\\frac{B_k}{k}\\quad(k\\ge 1).\n$$",
+      "id": "bernoulli-polynomial",
+      "lean_fragment": "  let s₂ (k : ℕ) : ℝ := -(bernoulli k : ℝ) / (k : ℝ)\n  let p (n : ℕ) (t : ℝ) : ℝ :=\n    ∑ k ∈ Finset.range (n + 1),\n      (-1 : ℝ)^k / (k.factorial : ℝ) * bell n k s₂ * t^k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j\\ge 0$ and $\\ell\\ge 1$, use the equivalent formula for the angular coefficients from Remark Two dot Twelve\n\n$$\nr_\\ell(\\alpha)=\\frac{(-1)^\\ell(2^\\ell-2\\cos(2\\alpha))}{\\ell!},\\qquad\nc_j(\\alpha)=\\frac{1}{2\\sin\\alpha}\\sum_{n=0}^{j}\n   \\frac{(-1)^n(2n)!}{16^n(n!)^2\\sin^{2n}\\alpha}\n   \\widehat B_{j,n}(r_1(\\alpha),\\ldots,r_{j-n+1}(\\alpha)).\n$$\n\nThese are the coefficients of $s^j$ in the expansion at zero from Lemma Two dot Eleven,\n\n$$\nQ_\\alpha(s)=\\bigl(1-2e^{-s}\\cos(2\\alpha)+e^{-2s}\\bigr)^{-1/2}.\n$$\n\nThis formula for $c_j$ applies throughout the open interval, including $\\alpha=\\pi/2$.",
+      "id": "angular-coefficients",
+      "lean_fragment": "  let r (α : ℝ) (l : ℕ) : ℝ :=\n    (-1 : ℝ)^l * ((2 : ℝ)^l - 2 * Real.cos (2 * α)) / (l.factorial : ℝ)\n  let c (α : ℝ) (j : ℕ) : ℝ :=\n    (1 / (2 * Real.sin α)) * ∑ n ∈ Finset.range (j + 1),\n      ((-1 : ℝ)^n * ((2 * n).factorial : ℝ) /\n        ((16 : ℝ)^n * (n.factorial : ℝ)^2 * (Real.sin α)^(2 * n))) *\n        bell j n (r α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\delta_{j,0}$ is the Kronecker delta. For $j\\ge k\\ge 1$, the finite difference formula is\n\n$$\nd_{j,k}(\\alpha)=\\frac{1}{(2j)!}\n  \\sum_{\\ell=k}^{j}\\binom{\\ell-1}{k-1}\n      \\frac{(-1)^{\\ell-k}}{4^\\ell\\sin^{2\\ell}\\alpha}\n  \\sum_{v=0}^{2\\ell}(-1)^v\\binom{2\\ell}{v}(\\ell-v)^{2j}.\n$$",
+      "id": "finite-differences",
+      "lean_fragment": "  let d (α : ℝ) (j k : ℕ) : ℝ :=\n    if k = 0 then\n      if j = 0 then 1 else 0\n    else\n      (1 / ((2 * j).factorial : ℝ)) * ∑ l ∈ Finset.Icc k j,\n        ((Nat.choose (l - 1) (k - 1) : ℝ) * (-1 : ℝ)^(l - k) /\n          ((4 : ℝ)^l * (Real.sin α)^(2 * l))) *\n          ∑ v ∈ Finset.range (2 * l + 1),\n            (-1 : ℝ)^v * (Nat.choose (2 * l) v : ℝ) * ((l : ℝ) - (v : ℝ))^(2 * j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $i,j,k$, Equation One dot Fourteen gives the convolution\n\n$$\nb_{i,k}(\\alpha)=\\sum_{j=0}^{\\lfloor i/2\\rfloor} d_{k+j,k}(\\alpha)c_{i-2j}(\\alpha),\\qquad\n  d_{j,0}(\\alpha)=\\delta_{j,0}.\n$$\n\nHere $\\delta_{j,0}$ is the Kronecker delta. For $j\\ge k\\ge 1$, the finite difference formula is",
+      "id": "angular-convolution",
+      "lean_fragment": "  let d (α : ℝ) (j k : ℕ) : ℝ :=\n    if k = 0 then\n      if j = 0 then 1 else 0\n    else\n      (1 / ((2 * j).factorial : ℝ)) * ∑ l ∈ Finset.Icc k j,\n        ((Nat.choose (l - 1) (k - 1) : ℝ) * (-1 : ℝ)^(l - k) /\n          ((4 : ℝ)^l * (Real.sin α)^(2 * l))) *\n          ∑ v ∈ Finset.range (2 * l + 1),\n            (-1 : ℝ)^v * (Nat.choose (2 * l) v : ℝ) * ((l : ℝ) - (v : ℝ))^(2 * j)\n  let b (α : ℝ) (i k : ℕ) : ℝ :=\n    ∑ j ∈ Finset.range (i / 2 + 1), d α (k + j) k * c α (i - 2 * j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the factor one half from the second line, the term inside the brackets is\n\n$$\nT_m(\\alpha)=\\frac12\\sum_{\\ell=0}^{m}(-1)^\\ell\\ell!\\,p_{m-\\ell,S_2}(-m)\n  \\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\\frac{(1/2)_k^2}{(k!)^2}\\,b_{\\ell-2k,k}(\\alpha).\n$$\n\nHere $(a)_k=\\prod_{v=0}^{k-1}(a+v)$ is the rising factorial. The common prefactor in the residue formula is nonzero and can be omitted for both conclusions.",
+      "id": "second-residue-sum",
+      "lean_fragment": "  let w (k : ℕ) : ℝ :=\n    (∏ v ∈ Finset.range k, ((1 / 2 : ℝ) + (v : ℝ)))^2 / (k.factorial : ℝ)^2\n  let secondLine (m : ℕ) (α : ℝ) : ℝ :=\n    (1 / 2 : ℝ) * ∑ l ∈ Finset.range (m + 1),\n      (-1 : ℝ)^l * (l.factorial : ℝ) * p (m - l) (-(m : ℝ)) *\n        ∑ k ∈ Finset.range (l / 2 + 1), w k * b α (l - 2 * k) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_m(\\alpha)$ be the second term inside the brackets of the residue formula in Equation One dot Thirteen, defined below. Prove that for every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$,\n\n$$\nT_m(\\alpha)=0\\quad\\text{if m is odd},\\qquad T_m(\\alpha)\\ne 0\\quad\\text{if m is even}.\n$$",
+      "id": "odd-vanishing",
+      "lean_fragment": "  ∀ (m : ℕ) (α : ℝ), 0 < α → α < Real.pi →\n    (Odd m → secondLine m α = 0) ∧ (Even m → secondLine m α ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_m(\\alpha)$ be the second term inside the brackets of the residue formula in Equation One dot Thirteen, defined below. Prove that for every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$,\n\n$$\nT_m(\\alpha)=0\\quad\\text{if m is odd},\\qquad T_m(\\alpha)\\ne 0\\quad\\text{if m is even}.\n$$",
+      "id": "even-nonvanishing",
+      "lean_fragment": "  ∀ (m : ℕ) (α : ℝ), 0 < α → α < Real.pi →\n    (Odd m → secondLine m α = 0) ∧ (Even m → secondLine m α ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c6358754eb759d141178a3c8744bf576ea04438",
+  "reading": {
+    "en": {
+      "contribution": "The formalization writes the second contribution as finite sums and uses the original authors’ alternative Bell polynomial formula for the angular coefficients. It includes the zero index and the midpoint angle and retains both parity conclusions.",
+      "credit": "Bart Rosenzweig and Jonathan Stanfill posed the conjecture in part two of Open Problem One dot Six in their June 2026 preprint. They derived the residue and angular coefficients and evaluated the two contributions at index zero.",
+      "motivation": "Determining when the second contribution vanishes helps identify the actual poles of the interior diagonal fundamental solution. The conjecture asks for vanishing at every interior angle for odd indices and for nonvanishing at every interior angle for even indices.",
+      "statement": "Let $T_m(\\alpha)$ be the second term inside the brackets of the residue formula in Equation One dot Thirteen, defined below. Prove that for every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$,\n\n$$\nT_m(\\alpha)=0\\quad\\text{if m is odd},\\qquad T_m(\\alpha)\\ne 0\\quad\\text{if m is even}.\n$$",
+      "title": "Rosenzweig–Stanfill conjecture on the parity of the second residue term"
+    },
+    "zh": {
+      "contribution": "形式化把留数第二项写成有限和，采用原作者以普通偏贝尔多项式表达角度系数的等价公式，并保留零指标、中点角度以及两项奇偶断言。",
+      "credit": "巴特·罗森茨韦格与乔纳森·斯坦菲尔在二〇二六年六月的预印本中提出开放问题一点六的第二小问。他们推导了留数公式和角度系数，并计算了零指标的两个留数项。",
+      "motivation": "判定内部对角基本解留数的第二项何时为零，有助于确定实际极点。猜想要求奇数指标时每个内部角度均为零，偶数指标时每个内部角度均非零。",
+      "statement": "设 $T_m(\\alpha)$ 为式一点一三的留数公式中方括号内的第二项，定义见下文。证明对每个非负整数 $m$ 和每个实角 $0<\\alpha<\\pi$，\n\n$$\nT_m(\\alpha)=0\\quad(m\\text{ 为奇数}),\\qquad T_m(\\alpha)\\ne 0\\quad(m\\text{ 为偶数}).\n$$",
+      "title": "罗森茨韦格与斯坦菲尔关于留数第二项奇偶性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-180305-F3E0-RosenzweigStanfillSecondResidueTermParity",
+  "review_scope": {
+    "boundary_cases": "The natural index includes zero and the angle includes pi divided by two. At zero index the second term is one divided by the product of four and the sine of the angle, from the second contribution in Equation Two dot Sixty-One. The angular generating function in Lemma Two dot Eleven includes the midpoint.",
+    "correspondence": {
+      "conclusion": "For each allowed index and angle the target conjoins two implications. The odd premise gives equality of the second term to zero. The even premise gives inequality of that same term to zero.",
+      "correspondence": "The finite sums have the source bounds, signs and factorials. Natural subtraction occurs within nonnegative index bounds, and signed evaluation and finite differences are taken in the reals. A real expression has the same zero set when viewed in the complex residue formula.",
+      "definitions": "The source fixes the Bernoulli convention and ordinary partial Bell polynomials. The second sum uses their Bernoulli specialization, the squared Pochhammer weight, and the convolution of the angular coefficient arrays. The finite Bell formula for the angular coefficients is the authors’ alternative in Remark Two dot Twelve.",
+      "hypotheses": "The index is a nonnegative integer and the angle is a real number strictly between zero and pi. Parity is a premise of its respective implication. The omitted common residue prefactor is positive for every allowed index.",
+      "reviewer": "site-review-mOM0RcEghXRbhC4AF2VOm9PpXeX6JupWYRzUtuX69As",
+      "scope": "Part two is a separately numbered conjecture of the original authors, with both parity assertions and pointwise nonvanishing. The endpoint polynomial, the first contribution, and the sum of both contributions are separate parts of the same open problem.",
+      "source_statement": "On printed page four, Bart Rosenzweig and Jonathan Stanfill ask in part two of Open Problem One dot Six for vanishing of the second line at every odd index and nonvanishing at every even index, at every interior angle."
+    },
+    "dependencies": "The target imports Mathlib for real trigonometry, Bernoulli numbers, factorials, binomial coefficients, finite products and sums, and parity. Its coefficient arrays are local definitions; the angular generating function identifies their source meaning.",
+    "domains": "The index and all finite summation indices are natural numbers, the angle and values of the finite coefficient expressions are real, and the Bell profiles run over finite tuples of bounded natural numbers.",
+    "nonvacuity": "The midpoint is an admitted angle and the natural indices include both parity classes, for example zero and one. Positive sine on the open interval keeps the real angular denominators nonzero.",
+    "preparer": "site-publication-6c6358754eb759d141178a3c8744bf576ea04438",
+    "reviewer": "site-review-mOM0RcEghXRbhC4AF2VOm9PpXeX6JupWYRzUtuX69As",
+    "source_sha256": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc",
+    "target_digest": "791847d56f274e16f68a6f4762a9740e9fb9473d882208121e094d1495447a98"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bart Rosenzweig",
+      "Jonathan Stanfill"
+    ],
+    "locator": "Open Problem One dot Six, part two, on printed page four. Theorem One dot Five and Equations One dot Thirteen and One dot Fourteen give the residue and its coefficients. Remark Two dot Twelve on printed page thirteen gives the equivalent finite formula for the angular coefficients.",
+    "path": "README.md",
+    "prior_credit": "Bart Rosenzweig and Jonathan Stanfill posed the two parity assertions in their June 2026 preprint. They derived the residue formula in Theorem One dot Five and evaluated the zero-index case in Equation Two dot Sixty-One.",
+    "revision": "6c6358754eb759d141178a3c8744bf576ea04438",
+    "sha256": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc"
+  },
+  "source_digest": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc",
+  "sources": {
+    "README.md": {
+      "sha256": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let bell (n k : ℕ) (s : ℕ → ℝ) : ℝ :=\n    let profiles : Finset (Fin (n - k + 1) → Fin (k + 1)) :=\n      Finset.univ.filter fun j =>\n        (∑ r : Fin (n - k + 1), (j r).val) = k ∧\n        (∑ r : Fin (n - k + 1), (r.val + 1) * (j r).val) = n\n    ∑ j ∈ profiles,\n      ((k.factorial : ℝ) / (∏ r : Fin (n - k + 1), ((j r).val.factorial : ℝ))) *\n        (∏ r : Fin (n - k + 1), s (r.val + 1) ^ (j r).val)\n  let s₂ (k : ℕ) : ℝ := -(bernoulli k : ℝ) / (k : ℝ)\n  let p (n : ℕ) (t : ℝ) : ℝ :=\n    ∑ k ∈ Finset.range (n + 1),\n      (-1 : ℝ)^k / (k.factorial : ℝ) * bell n k s₂ * t^k\n  let r (α : ℝ) (l : ℕ) : ℝ :=\n    (-1 : ℝ)^l * ((2 : ℝ)^l - 2 * Real.cos (2 * α)) / (l.factorial : ℝ)\n  let c (α : ℝ) (j : ℕ) : ℝ :=\n    (1 / (2 * Real.sin α)) * ∑ n ∈ Finset.range (j + 1),\n      ((-1 : ℝ)^n * ((2 * n).factorial : ℝ) /\n        ((16 : ℝ)^n * (n.factorial : ℝ)^2 * (Real.sin α)^(2 * n))) *\n        bell j n (r α)\n  let d (α : ℝ) (j k : ℕ) : ℝ :=\n    if k = 0 then\n      if j = 0 then 1 else 0\n    else\n      (1 / ((2 * j).factorial : ℝ)) * ∑ l ∈ Finset.Icc k j,\n        ((Nat.choose (l - 1) (k - 1) : ℝ) * (-1 : ℝ)^(l - k) /\n          ((4 : ℝ)^l * (Real.sin α)^(2 * l))) *\n          ∑ v ∈ Finset.range (2 * l + 1),\n            (-1 : ℝ)^v * (Nat.choose (2 * l) v : ℝ) * ((l : ℝ) - (v : ℝ))^(2 * j)\n  let b (α : ℝ) (i k : ℕ) : ℝ :=\n    ∑ j ∈ Finset.range (i / 2 + 1), d α (k + j) k * c α (i - 2 * j)\n  let w (k : ℕ) : ℝ :=\n    (∏ v ∈ Finset.range k, ((1 / 2 : ℝ) + (v : ℝ)))^2 / (k.factorial : ℝ)^2\n  let secondLine (m : ℕ) (α : ℝ) : ℝ :=\n    (1 / 2 : ℝ) * ∑ l ∈ Finset.range (m + 1),\n      (-1 : ℝ)^l * (l.factorial : ℝ) * p (m - l) (-(m : ℝ)) *\n        ∑ k ∈ Finset.range (l / 2 + 1), w k * b α (l - 2 * k) k\n  ∀ (m : ℕ) (α : ℝ), 0 < α → α < Real.pi →\n    (Odd m → secondLine m α = 0) ∧ (Even m → secondLine m α ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "791847d56f274e16f68a6f4762a9740e9fb9473d882208121e094d1495447a98"
+  },
+  "target_id": "proposition"
+}
