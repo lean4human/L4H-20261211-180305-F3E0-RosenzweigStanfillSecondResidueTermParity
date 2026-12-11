@@ -24,6 +24,30 @@
           "value": "这个猜想判定内部对角核留数的第二项在各指标和角度下何时为零，并与论文的其他留数断言共同用于确定极点集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural index includes zero and the angle includes pi divided by two. At zero index the second term is one divided by the product of four and the sine of the angle, from the second contribution in Equation Two dot Sixty-One. The angular generating function in Lemma Two dot Eleven includes the midpoint.",
+        "correspondence": {
+          "conclusion": "For each allowed index and angle the target conjoins two implications. The odd premise gives equality of the second term to zero. The even premise gives inequality of that same term to zero.",
+          "correspondence": "The finite sums have the source bounds, signs and factorials. Natural subtraction occurs within nonnegative index bounds, and signed evaluation and finite differences are taken in the reals. A real expression has the same zero set when viewed in the complex residue formula.",
+          "definitions": "The source fixes the Bernoulli convention and ordinary partial Bell polynomials. The second sum uses their Bernoulli specialization, the squared Pochhammer weight, and the convolution of the angular coefficient arrays. The finite Bell formula for the angular coefficients is the authors’ alternative in Remark Two dot Twelve.",
+          "hypotheses": "The index is a nonnegative integer and the angle is a real number strictly between zero and pi. Parity is a premise of its respective implication. The omitted common residue prefactor is positive for every allowed index.",
+          "reviewer": "site-review-mOM0RcEghXRbhC4AF2VOm9PpXeX6JupWYRzUtuX69As",
+          "scope": "Part two is a separately numbered conjecture of the original authors, with both parity assertions and pointwise nonvanishing. The endpoint polynomial, the first contribution, and the sum of both contributions are separate parts of the same open problem.",
+          "source_statement": "On printed page four, Bart Rosenzweig and Jonathan Stanfill ask in part two of Open Problem One dot Six for vanishing of the second line at every odd index and nonvanishing at every even index, at every interior angle."
+        },
+        "dependencies": "The target imports Mathlib for real trigonometry, Bernoulli numbers, factorials, binomial coefficients, finite products and sums, and parity. Its coefficient arrays are local definitions; the angular generating function identifies their source meaning.",
+        "domains": "The index and all finite summation indices are natural numbers, the angle and values of the finite coefficient expressions are real, and the Bell profiles run over finite tuples of bounded natural numbers.",
+        "evidence": {
+          "audit_sha256": "b3aaa91615797657cbbee6c3d611c31f9e4dd858f97cac4d04af806f41349a83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6be3237d7d1ae5009e7d427352c96c39dc435976eb8b2e5f49d289243629f5d"
+        },
+        "nonvacuity": "The midpoint is an admitted angle and the natural indices include both parity classes, for example zero and one. Positive sine on the open interval keeps the real angular denominators nonzero.",
+        "preparer": "site-publication-6c6358754eb759d141178a3c8744bf576ea04438",
+        "reviewer": "site-review-mOM0RcEghXRbhC4AF2VOm9PpXeX6JupWYRzUtuX69As",
+        "source_sha256": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc",
+        "target_digest": "791847d56f274e16f68a6f4762a9740e9fb9473d882208121e094d1495447a98"
+      },
       "source": {
         "authors": [
           "Bart Rosenzweig",
@@ -35,7 +59,7 @@
         "revision": "6c6358754eb759d141178a3c8744bf576ea04438",
         "sha256": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "791847d56f274e16f68a6f4762a9740e9fb9473d882208121e094d1495447a98"
     }
   }
