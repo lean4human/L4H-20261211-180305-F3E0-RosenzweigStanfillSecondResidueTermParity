@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-180305-F3E0-RosenzweigStanfillSecondResidueTermParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_m(\\alpha)$ be the second term inside the brackets of the residue formula in Equation One dot Thirteen, defined below. Prove that for every nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$,\n\n$$\nT_m(\\alpha)=0\\quad\\text{if m is odd},\\qquad T_m(\\alpha)\\ne 0\\quad\\text{if m is even}.\n$$",
+          "title": "Rosenzweig–Stanfill conjecture on the parity of the second residue term",
+          "value": "The conjecture determines the vanishing of the second contribution to the residues of the interior diagonal kernel at every index and angle. Together with the other residue assertions in the paper, it contributes to determining the exact pole set."
+        },
+        "zh": {
+          "statement": "设 $T_m(\\alpha)$ 为式一点一三的留数公式中方括号内的第二项，定义见下文。证明对每个非负整数 $m$ 和每个实角 $0<\\alpha<\\pi$，\n\n$$\nT_m(\\alpha)=0\\quad(m\\text{ 为奇数}),\\qquad T_m(\\alpha)\\ne 0\\quad(m\\text{ 为偶数}).\n$$",
+          "title": "罗森茨韦格与斯坦菲尔关于留数第二项奇偶性的猜想",
+          "value": "这个猜想判定内部对角核留数的第二项在各指标和角度下何时为零，并与论文的其他留数断言共同用于确定极点集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bart Rosenzweig",
+          "Jonathan Stanfill"
+        ],
+        "locator": "Open Problem One dot Six, part two, on printed page four. Theorem One dot Five and Equations One dot Thirteen and One dot Fourteen give the residue and its coefficients. Remark Two dot Twelve on printed page thirteen gives the equivalent finite formula for the angular coefficients.",
+        "path": "README.md",
+        "prior_credit": "Bart Rosenzweig and Jonathan Stanfill posed the two parity assertions in their June 2026 preprint. They derived the residue formula in Theorem One dot Five and evaluated the zero-index case in Equation Two dot Sixty-One.",
+        "revision": "6c6358754eb759d141178a3c8744bf576ea04438",
+        "sha256": "70f4ab3bf070df1f8e248fff73e8fd63d07b45328dca1d3b68a9afd0c21e68fc"
+      },
+      "state": "preparing",
+      "target_digest": "791847d56f274e16f68a6f4762a9740e9fb9473d882208121e094d1495447a98"
+    }
+  }
 }
